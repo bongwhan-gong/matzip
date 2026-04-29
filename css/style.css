@@ -1,0 +1,194 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --ink: #0f1b2d;
+    --ink-soft: #2a3a52;
+    --text: #1a2333;
+    --text-soft: #5b6577;
+    --text-mute: #8a93a4;
+    --bg: #fdfcf9;
+    --bg-alt: #f4f1ea;
+    --border: #e2dfd6;
+    --accent: #e85d4a;
+    --accent-date: #8a6f3a;
+    --accent-vibe: #4a7fc1;
+    --accent-room: #5a9e6f;
+    --header-h: 60px;
+    --sidebar-w: 320px;
+    --font: 'Spoqa Han Sans Neo', -apple-system, sans-serif;
+}
+
+html, body { height: 100%; font-family: var(--font); color: var(--text); background: var(--bg); }
+
+/* ===== Header ===== */
+.site-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    height: var(--header-h);
+    background: var(--ink);
+    display: flex; align-items: center;
+    padding: 0 20px;
+}
+
+.header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%;
+}
+
+.logo {
+    font-size: 18px; font-weight: 700; color: #fff; letter-spacing: -0.01em;
+}
+.logo span { font-weight: 400; font-size: 14px; color: rgba(255,255,255,0.65); margin-left: 8px; }
+.logo-sub { font-size: 13px; color: rgba(255,255,255,0.6); }
+.logo-sub strong { color: #fff; }
+
+/* ===== Layout ===== */
+.layout {
+    display: flex;
+    position: fixed;
+    top: var(--header-h);
+    left: 0; right: 0; bottom: 0;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+    width: var(--sidebar-w);
+    flex: none;
+    background: var(--bg);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+}
+
+.filter-section {
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.filter-section h2 {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-mute);
+    margin-bottom: 8px;
+}
+
+.filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.filter-btn {
+    padding: 6px 12px;
+    font-family: var(--font);
+    font-size: 13px; font-weight: 500;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+    color: var(--text-soft);
+    transition: all 0.15s ease;
+}
+.filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+.filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* mood 색상 */
+button.filter-btn.active[data-mood="meal"]  { background: var(--accent); border-color: var(--accent); }
+button.filter-btn.active[data-mood="date"]  { background: var(--accent-date); border-color: var(--accent-date); }
+button.filter-btn.active[data-mood="vibe"]  { background: var(--accent-vibe); border-color: var(--accent-vibe); }
+button.filter-btn.active[data-mood="room"]  { background: var(--accent-room); border-color: var(--accent-room); }
+
+.list-header {
+    padding: 10px 16px 6px;
+    font-size: 12px; color: var(--text-mute);
+    border-bottom: 1px solid var(--border);
+    flex: none;
+}
+
+.restaurant-list {
+    list-style: none;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.restaurant-list li {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.12s;
+}
+.restaurant-list li:hover { background: var(--bg-alt); }
+.restaurant-list li.highlighted { background: #fff8e1; }
+
+.r-name { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.r-meta { font-size: 12px; color: var(--text-mute); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+.badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px; font-weight: 500;
+}
+.badge-area    { background: #e8f0fe; color: #1a56db; }
+.badge-cuisine { background: #f0f9f4; color: #1a7a4a; }
+.badge-meal    { background: #fee2e2; color: #b91c1c; }
+.badge-date    { background: #fef3c7; color: #92400e; }
+.badge-vibe    { background: #ede9fe; color: #5b21b6; }
+.badge-room    { background: #d1fae5; color: #065f46; }
+
+.r-rating { font-size: 12px; color: #f59e0b; font-weight: 700; }
+
+/* ===== Map ===== */
+.map-area { flex: 1; position: relative; }
+#map { width: 100%; height: 100%; }
+
+/* ===== Detail Panel ===== */
+.detail-panel {
+    position: absolute;
+    bottom: 24px; right: 24px;
+    width: 300px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(15,27,45,0.16);
+    z-index: 10;
+    overflow: hidden;
+}
+
+.panel-close {
+    position: absolute; top: 10px; right: 12px;
+    background: none; border: none;
+    font-size: 16px; color: var(--text-mute);
+    cursor: pointer; line-height: 1;
+}
+.panel-close:hover { color: var(--ink); }
+
+.panel-body { padding: 20px 16px 16px; }
+
+.panel-name { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.panel-desc { font-size: 13px; color: var(--text-soft); line-height: 1.6; margin-bottom: 12px; }
+.panel-info { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--text-soft); margin-bottom: 12px; }
+.panel-info span strong { color: var(--ink); font-weight: 600; }
+.panel-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+
+/* ===== 클러스터 아이콘 ===== */
+.cluster-icon {
+    width: 44px; height: 44px;
+    background: rgba(15,27,45,0.85);
+    border-radius: 50%;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+    font-family: var(--font);
+}
+
+/* ===== 빈 상태 ===== */
+.empty-state {
+    padding: 40px 16px;
+    text-align: center;
+    color: var(--text-mute);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ===== 반응형 ===== */
+@media (max-width: 720px) {
+    :root { --sidebar-w: 100%; }
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; height: 44vh; border-right: none; border-bottom: 1px solid var(--border); }
+    .map-area { height: 56vh; }
+    .detail-panel { left: 12px; right: 12px; width: auto; bottom: 12px; }
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>마포·공덕·여의도 맛집 지도</title>
+    <link href="https://spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <h1 class="logo">🍽 맛집 지도 <span>마포·공덕·여의도</span></h1>
+            <p class="logo-sub">총 <strong id="total-count">0</strong>개 맛집</p>
+        </div>
+    </header>
+
+    <div class="layout">
+        <!-- ===== 사이드 필터 + 목록 ===== -->
+        <aside class="sidebar">
+            <div class="filter-section">
+                <h2>지역</h2>
+                <div class="filter-group" id="filter-area">
+                    <button class="filter-btn active" data-area="all">전체</button>
+                    <button class="filter-btn" data-area="mapo">마포역</button>
+                    <button class="filter-btn" data-area="gongdeok">공덕역</button>
+                    <button class="filter-btn" data-area="yeouido">여의도</button>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h2>음식 종류</h2>
+                <div class="filter-group" id="filter-cuisine">
+                    <button class="filter-btn active" data-cuisine="all">전체</button>
+                    <button class="filter-btn" data-cuisine="korean">한식</button>
+                    <button class="filter-btn" data-cuisine="japanese">일식</button>
+                    <button class="filter-btn" data-cuisine="western">양식</button>
+                    <button class="filter-btn" data-cuisine="chinese">중식</button>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h2>분위기</h2>
+                <div class="filter-group" id="filter-mood">
+                    <button class="filter-btn active" data-mood="all">전체</button>
+                    <button class="filter-btn" data-mood="meal">식사하기 좋은</button>
+                    <button class="filter-btn" data-mood="date">데이트하기 좋은</button>
+                    <button class="filter-btn" data-mood="vibe">분위기 좋은</button>
+                    <button class="filter-btn" data-mood="room">룸 있는</button>
+                </div>
+            </div>
+
+            <div class="list-header">
+                <span id="list-count">0개</span> 결과
+            </div>
+            <ul class="restaurant-list" id="restaurant-list"></ul>
+        </aside>
+
+        <!-- ===== 카카오맵 ===== -->
+        <main class="map-area">
+            <div id="map"></div>
+
+            <!-- 카드 패널: 마커 클릭 시 표시 -->
+            <div class="detail-panel" id="detail-panel" hidden>
+                <button class="panel-close" id="panel-close" aria-label="닫기">✕</button>
+                <div class="panel-body" id="panel-body"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="data/restaurants.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
